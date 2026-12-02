@@ -35,15 +35,11 @@
   .logo.glow::before { opacity: .4; transition: background-color .4s ease, opacity .3s ease; }
   /* While a song plays, its colors drift across the whole screen (behind the content). Blob colors are set from the song in JS. */
   #flow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; opacity: 0; transition: opacity 1.8s ease; }
-  #flow.on { opacity: 1; }
+  #flow.on { opacity: .4; }   /* a quiet wash behind the text, never competing with it */
   #flow i { position: absolute; width: 85vmax; height: 85vmax; border-radius: 50%; background: radial-gradient(circle closest-side, var(--fc, transparent) 0%, transparent 100%); opacity: .6; animation: flowdrift var(--fd, 20s) ease-in-out infinite alternate; transition: background 1.2s ease; will-change: translate; }
   @keyframes flowdrift { from { translate: 0 0; } to { translate: var(--dx, 30vw) var(--dy, 20vh); } }
   @media (prefers-reduced-motion: reduce) { #flow i { animation: none; } }
   .plain #flow { display: none; }
-  #score { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; opacity: 0; transition: opacity 1.6s ease; }
-  #score.on { opacity: 1; }
-  #score i { position: absolute; left: 0; top: 0; width: 70vmax; height: 70vmax; margin: -35vmax 0 0 -35vmax; border-radius: 50%; background: radial-gradient(circle closest-side, var(--sc) 0%, transparent 70%); opacity: .55; will-change: transform; }
-  .plain #score, #flow.on ~ #score { display: none; }
   #aura { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
   .orb { position: absolute; border-radius: 50%; opacity: 0; filter: blur(6px); }
   nav { text-align: right; flex: 0 1 auto; max-width: none; }
@@ -54,7 +50,7 @@
   .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 6rem var(--pad); }
   .hero h1 { margin: 0; text-align: center; font-size: clamp(2.8rem, 10.5vw, 9.5rem); line-height: 1.15; font-weight: var(--w); max-width: min(92vw, 1200px); text-wrap: balance; transition: opacity .6s ease; }
   .hero h1 { display: none; }   /* the definition leads; once both meanings have played it fades out and this line takes its place */
-  .hero h1.final { font-size: clamp(2rem, 6.4vw, 5.6rem); }
+  .hero h1.final { font-size: clamp(2rem, 5.2vw, 5rem); }
   .hero-text { transition: transform .8s ease; }
   .hero.finale .hero-text { transform: translateY(-1.6rem); }   /* the headline and the prompt below it sit centered together */
   .hero.finale h1 { display: block; animation: finalin 1.2s ease both; }
@@ -105,7 +101,7 @@
   .panel > summary { list-style: none; cursor: pointer; display: flex; justify-content: flex-start; column-gap: .35em; align-items: baseline; padding: 1.6rem 0; font-size: clamp(1.4rem, 4vw, 2.6rem); font-weight: 400; line-height: 1.1; }
   .panel > summary::-webkit-details-marker { display: none; }
   .panel > summary::after { content: "+"; margin-left: auto; font-weight: 300; transition: transform .35s; }
-  #work > summary .t-closed, #work[open] > summary .t-open { display: contents; }   /* title swaps when the accordion opens: "work" → "Brands I’ve worked with" */
+  #work > summary .t-closed, #work[open] > summary .t-open { display: contents; }   /* title swaps when the accordion opens: "Work" → "Brands I’ve worked with" */
   #work > summary .t-open, #work[open] > summary .t-closed { display: none; }
   .panel[open] > summary::after { transform: rotate(45deg); }
   .panel .body { padding: 0 0 3rem; max-width: 68ch; color: var(--muted); }
@@ -122,9 +118,9 @@
   .panel .body .awards .award-copy { margin: 0; font-family: var(--sans); font-size: 1rem; line-height: 1.55; max-width: 52ch; }
   .alphabet h2, .music h2, .swatches h2 { font-size: clamp(1.4rem, 4vw, 2.6rem); font-weight: 400; line-height: 1.1; margin: 0 0 1.5rem; }
   .abc { display: flex; flex-wrap: wrap; gap: .1rem .7rem; font-size: clamp(1.5rem, 5vw, 2.6rem); line-height: 1.25; }
-  .try { display: block; margin: 2.25rem 0 .4rem; color: var(--muted); font-size: .9rem; }
+  .try { display: block; margin: 1.5rem 0 .4rem; color: var(--muted); font-size: .9rem; }
   #word::placeholder { color: #fff; opacity: .25; font-size: .75em; }   /* placeholder 25% smaller; the typed text stays full size so phones do not zoom in */
-  #word { width: 100%; max-width: 640px; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: #fff; font: inherit; font-size: 16px; padding: .5rem 0; }   /* was 17.6px (about 10% smaller); 16px is the floor that keeps iPhones from zooming in */
+  #word { margin-bottom: 1.5rem; width: 100%; max-width: 640px; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: #fff; font: inherit; font-size: 16px; padding: .5rem 0; }   /* was 17.6px (about 10% smaller); 16px is the floor that keeps iPhones from zooming in */
   #word:focus, #word:focus-visible { outline: none; }
   .out { font-size: clamp(1.4rem, 5.76vw, 3.84rem); line-height: 1.15; min-height: 1.2em; margin-top: 1rem; overflow-wrap: anywhere; }
   .out + .abc { margin-top: 2rem; }
@@ -172,8 +168,8 @@
   .hero .social { bottom: calc(max(1.75rem, env(safe-area-inset-bottom)) + 4.5rem); }   /* clears the fixed My eyes / Your eyes toggle */
   footer { padding-bottom: 6rem; }
   /* My eyes / Your eyes: pinned toggle. "Your eyes" is the same page without my synesthesia: no letter colors, glows or tints */
-  .eyes { position: fixed; left: 50%; bottom: max(1.1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 7; display: flex; padding: 4px; border: 0; border-radius: 999px; background: none; font-family: var(--sans); }
-  .eyes button { font: inherit; font-size: .9rem; line-height: 1; color: var(--fg); background: transparent; border: 0; border-radius: 999px; padding: .65rem 1.2rem; cursor: pointer; opacity: .75; transition: background-color .3s, color .3s, opacity .3s; white-space: nowrap; }
+  .eyes { position: fixed; left: 50%; bottom: max(2rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 7; display: flex; padding: 4px; border: 0; border-radius: 999px; background: none; font-family: var(--sans); }
+  .eyes button { font: inherit; font-size: 1.15rem; line-height: 1; color: var(--fg); background: transparent; border: 0; border-radius: 999px; padding: .8rem 1.6rem; cursor: pointer; opacity: 1; transition: background-color .3s, color .3s, opacity .3s; white-space: nowrap; }
   .eyes button:not([aria-pressed="true"]) { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
   .eyes button:hover { opacity: 1; }
   .eyes button[aria-pressed="true"] { background: #fff; color: var(--bar, var(--bg)); opacity: 1; }   /* always the current page color; blue is just where it starts */
@@ -192,6 +188,7 @@
   .music button { font-family: var(--sans); font-size: .95rem; line-height: 1; color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: 999px; padding: .65rem 1.3rem; cursor: pointer; transition: background-color .3s; }
   .music button:hover, .music button:focus-visible { background: rgba(255,255,255,.14); }
   .music .status { min-height: 1.5em; margin: .7rem 0 0; font-family: var(--sans); font-size: .9rem; color: var(--muted); }
+  .music .results { display: none; }   /* one song per visit; the list only holds the playlist */
   .music .results { list-style: none; margin: .4rem 0 0; padding: 0; max-width: 640px; font-family: var(--sans); }
   .music .results li { border-top: 1px solid var(--line); }
   .music .results li:last-child { border-bottom: 1px solid var(--line); }
@@ -215,8 +212,10 @@
   .now .meta span { font-size: .95rem; }
   .now .meta small { opacity: .75; font-size: .8rem; }
   .panel .body .swatches { font-family: var(--serif); max-width: none; margin: 3.5rem 0 1rem; }
+  @keyframes chipin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .chip { animation: none; } }
   .chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 1rem; font-family: var(--sans); }
-  .chip { background: #fff; color: #111; outline: 1px solid rgba(255,255,255,.7); font-family: var(--sans); font-weight: 400; }   /* a paint-chip card: color on top, white label below */
+  .chip { animation: chipin .35s ease both; background: #fff; color: #111; outline: 1px solid rgba(255,255,255,.7); font-family: var(--sans); font-weight: 400; }   /* a paint-chip card: color on top, white label below */
   .chip .block { position: relative; display: block; aspect-ratio: 1 / 1; background: var(--chip); }
   .chip .ch { position: absolute; left: .5rem; top: .35rem; font-family: var(--sans); font-size: 1.1rem; line-height: 1.2; font-weight: 400; color: var(--on, #fff); }
   .chip .label { display: block; padding: .5rem .5rem .6rem; line-height: 1.25; text-align: left; }
@@ -235,7 +234,6 @@
 <body>
 <div id="aura" aria-hidden="true"></div>
 <div id="flow" aria-hidden="true"></div>
-<div id="score" aria-hidden="true"></div>
 
 <div class="page">
 <div class="namebar" aria-hidden="true"></div>
@@ -245,14 +243,14 @@
     <ul>
       <!-- To add a page section: add a <li> here and a matching <details class="panel" id="..."> below -->
       <li><a href="#about">About me</a></li>
-      <li><a href="#work">work</a></li>
+      <li><a href="#work">Work</a></li>
     </ul>
   </nav>
 </header>
 
 <section class="hero" id="top">
   <div class="hero-text">
-    <h1 class="syn final"><span class="mine-a">This is how I experience the world.</span><span class="mine-b">Is this how you experience the world?</span></h1>
+    <h1 class="syn final"><span class="mine-a">This is how<br> I experience the world.</span><span class="mine-b">Is this how you<br> experience the world?</span></h1>
     <div class="def">
       <p class="def-head"><span class="syn">syn·es·the·sia</span> <span class="syn def-pos">(noun)</span></p>
       <ol class="def-list">
@@ -261,10 +259,6 @@
       </ol>
     </div>
     <h2 class="hint syn" id="hint">Move. Tap. <span class="typebox"><input id="heroType" type="text" maxlength="6" placeholder="Type." aria-label="Type up to six characters" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><span class="typed" aria-hidden="true"></span></span></h2>
-  </div>
-  <div class="social">
-    <a href="https://www.linkedin.com/in/amy-mcginty-poso" aria-label="LinkedIn" data-letter="N" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-    <a href="https://www.instagram.com/curlydays/" aria-label="Instagram" data-letter="I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
   </div>
 </section>
 
@@ -284,24 +278,24 @@
       <section class="swatches" aria-label="My alphabet as color swatches">
         <h2 class="syn">How I see the world</h2>
         <p class="intro-copy">Your <b>A</b> might be a beautiful shade of puce. Mine’s <b>Dazzling Blue</b>. For the next few minutes, borrow my eyes.</p>
-        <ul class="chips" id="chips"></ul>
-        <p class="fine">Nearest Pantone® TCX match to each of my colors. Matches are approximate.</p>
-        <section class="alphabet" aria-label="My alphabet">
         <label class="try" for="word">Type a word, see it the way I do</label>
         <input id="word" type="text" maxlength="24" placeholder="What do you see" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <div class="out" id="out" aria-live="polite"></div>
+        <ul class="chips" id="chips" aria-live="polite"></ul>
+        <p class="fine">Nearest Pantone® TCX match to each letter or number you type. Matches are approximate.</p>
+        <section class="alphabet" aria-label="My alphabet">
+                <div class="out" id="out" aria-live="polite"></div>
         <div class="abc" id="abc" aria-label="Each letter and number in the color I see it"></div>
       </section>
       </section>
 
             <section class="music" aria-label="Music">
         <h2 class="syn">What I Hear</h2>
-        <p class="try">Listen and see</p>
+        <p class="try">Press play and see</p>
         <!-- To add a song: copy one <li>. data-glow is its glow: a color like #f2506e, or a gradient like radial-gradient(ellipse closest-side, #ff2fd0 0%, #7a2bd6 100%). data-color is one color that stands for it. -->
         <ul class="results" id="songResults">
+          <li><button type="button" data-title="Dreams" data-artist="The Cranberries" data-color="#c23bff" data-glow="radial-gradient(ellipse closest-side, #ff2fd0 0%, #c23bff 24%, #7a2bd6 46%, #7a2bd6 100%)" data-q="dreams the cranberries" data-match="dreams"><i class="dot" aria-hidden="true"></i><span><span class="t">Dreams</span><small>The Cranberries</small></span></button></li>
           <li><button type="button" data-title="A Case of You" data-artist="Joni Mitchell" data-color="#0a1a5c" data-glow="radial-gradient(ellipse closest-side, #b8f5d6 0%, #7fe3b4 14%, #2fa58c 28%, #0a1a5c 46%, #0a1a5c 100%)" data-q="a case of you" data-match="a case of you"><i class="dot" aria-hidden="true"></i><span><span class="t">A Case of You</span><small>Joni Mitchell</small></span></button></li>
           <li><button type="button" data-title="Shot at the Night" data-artist="The Killers" data-color="#ff9a2e" data-glow="radial-gradient(ellipse closest-side, #ff3b3b 0%, #ff9a2e 9%, #ffe03a 18%, #4cd964 27%, #2fc4ff 36%, #8a5cff 45%, #ff4fd8 54%, #ff4fd8 100%)" data-q="shot at the night the killers" data-match="shot at the night"><i class="dot" aria-hidden="true"></i><span><span class="t">Shot at the Night</span><small>The Killers</small></span></button></li>
-          <li><button type="button" data-title="Dreams" data-artist="The Cranberries" data-color="#c23bff" data-glow="radial-gradient(ellipse closest-side, #ff2fd0 0%, #c23bff 24%, #7a2bd6 46%, #7a2bd6 100%)" data-q="dreams the cranberries" data-match="dreams"><i class="dot" aria-hidden="true"></i><span><span class="t">Dreams</span><small>The Cranberries</small></span></button></li>
           <li><button type="button" data-title="Take Me Home, Country Roads" data-artist="John Denver" data-color="#1f4d2b" data-glow="radial-gradient(ellipse closest-side, #efe3c4 0%, #d9cca6 13%, #6b8a52 28%, #1f4d2b 44%, #1f4d2b 100%)" data-q="take me home country roads john denver" data-match="country roads"><i class="dot" aria-hidden="true"></i><span><span class="t">Take Me Home, Country Roads</span><small>John Denver</small></span></button></li>
           <li><button type="button" data-title="Champagne Supernova" data-artist="Oasis" data-color="#ff7a1a" data-glow="radial-gradient(ellipse closest-side, #ffe14d 0%, #ffb300 11%, #ff7a1a 22%, #ff4e2a 34%, #ff4e2a 100%)" data-q="champagne supernova oasis" data-match="champagne supernova"><i class="dot" aria-hidden="true"></i><span><span class="t">Champagne Supernova</span><small>Oasis</small></span></button></li>
         </ul>
@@ -317,7 +311,7 @@
   </details>
 
   <details class="panel" id="work">
-    <summary class="syn"><span class="t-closed">work</span><span class="t-open">Brands I’ve worked with</span></summary>
+    <summary class="syn"><span class="t-closed">Work</span><span class="t-open">Brands I’ve worked with</span></summary>
     <div class="body wide">
       <ul class="brands" id="brands">
         <li data-name="Apple"><img src="logos/apple.svg" alt="Apple"></li>
@@ -554,16 +548,24 @@ if (document.getElementById("abc")) {   /* home page only */
     0:"White", 1:"Black or blue", 2:"Red", 3:"Kermit green", 4:"Indigo", 5:"Sunburnt orange", 6:"Barbie pink", 7:"Purple", 8:"Pinky purple", 9:"Burgundy"
   };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").forEach(ch => {
-    const [code, name] = PANTONE[ch];
-    const li = el("li", "chip"), block = el("span", "block"), label = el("span", "label");
-    li.style.setProperty("--chip", COLORS[ch]);
-    li.style.setProperty("--on", luma(COLORS[ch]) > 150 ? "#111" : "#fff");   /* letter stays readable on light and dark chips */
-    li.title = ch + ": " + MINE[ch];
-    block.append(el("span", "ch", ch));
-    label.append(el("span", "pt", "PANTONE®"), el("span", "code", code + " TCX"), el("span", "nm", name));
-    li.append(block, label); list.append(li);
-  });
+  const input = document.getElementById("word");
+  function render() {
+    const text = ((input && input.value) || (input && input.placeholder) || "Amy").toUpperCase();
+    const seen = [...new Set([...text].filter(c => PANTONE[c]))];   /* one chip per different letter or number typed, in the order typed */
+    list.textContent = "";
+    seen.forEach(ch => {
+      const [code, name] = PANTONE[ch];
+      const li = el("li", "chip"), block = el("span", "block"), label = el("span", "label");
+      li.style.setProperty("--chip", COLORS[ch]);
+      li.style.setProperty("--on", luma(COLORS[ch]) > 150 ? "#111" : "#fff");   /* letter stays readable on light and dark chips */
+      li.title = ch + ": " + MINE[ch];
+      block.append(el("span", "ch", ch));
+      label.append(el("span", "pt", "PANTONE®"), el("span", "code", code + " TCX"), el("span", "nm", name));
+      li.append(block, label); list.append(li);
+    });
+  }
+  if (input) input.addEventListener("input", render);
+  render();
 })();
 
 /* Hero phrases: play once, 3-6 seconds apart, and rest on the last one.
@@ -668,6 +670,23 @@ if (document.getElementById("abc")) {   /* home page only */
     }
   }
   buttons.forEach(b => b.addEventListener("click", () => choose(b)));
+
+  /* one song per visit: Dreams on the first visit, then the next song in the list each time the page is refreshed. No autoplay, so press play. */
+  let n = 0;
+  try { const v = localStorage.getItem("songIdx"); n = v === null ? 0 : (parseInt(v, 10) + 1) % buttons.length; localStorage.setItem("songIdx", String(n)); } catch (e) {}
+  const first = buttons[n] || buttons[0];
+  if (first) {
+    current = first; setFlow(first);
+    first.classList.add("active");
+    now.style.setProperty("--song", first.dataset.color);
+    title.textContent = first.dataset.title; artist.textContent = first.dataset.artist;
+    toggle.textContent = "Play"; now.hidden = false;
+    lookup(first).then(t => {
+      if (!t || current !== first) return;
+      art.src = (t.artworkUrl100 || "").replace("100x100", "200x200");
+      if (!audio.src) audio.src = t.previewUrl;
+    }).catch(() => {});
+  }
 
   audio.addEventListener("play", () => { if (flow) flow.classList.add("on"); now.classList.add("playing"); toggle.textContent = "Pause"; });
   audio.addEventListener("pause", () => { if (flow) flow.classList.remove("on"); now.classList.remove("playing"); toggle.textContent = "Play"; });
@@ -795,8 +814,8 @@ if (location.hash) openPanel(location.hash.slice(1), false);
       page.style.backgroundColor = "";
       document.querySelectorAll(".logo").forEach(l => l.classList.remove("glow", "over"));
       document.querySelectorAll(".social a").forEach(a => { clearTimeout(a._t); a.style.color = ""; });
-      const sc = document.getElementById("score"), fl = document.getElementById("flow");
-      if (sc) sc.classList.remove("on"); if (fl) fl.classList.remove("on");
+      const fl = document.getElementById("flow");
+      if (fl) fl.classList.remove("on");
       document.querySelectorAll("audio").forEach(a => a.pause()); page.style.removeProperty("--bar"); page.style.removeProperty("--a-color");
       document.querySelectorAll("#aura .orb").forEach(o => o.remove());
     }
@@ -854,23 +873,6 @@ if (location.hash) openPanel(location.hash.slice(1), false);
   addEventListener("resize", update);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(update);
   update();
-})();
-
-/* Color score: while you move, a soft gradient of my palette follows the pointer across the whole screen, each color trailing a little behind the last; it fades once you stop */
-(function colorScore() {
-  const box = document.getElementById("score"); if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const hexes = ["#ff2fd0", "#ffb000", "#00c2a8", "#7a3cff"];
-  const blobs = hexes.map(h => { const i = document.createElement("i"); i.style.setProperty("--sc", h); box.appendChild(i); return { el: i, x: innerWidth / 2, y: innerHeight / 2 }; });
-  let tx = innerWidth / 2, ty = innerHeight / 2, idle, raf = 0;
-  const move = (x, y) => { tx = x; ty = y; box.classList.add("on"); clearTimeout(idle); idle = setTimeout(() => box.classList.remove("on"), 2500); if (!raf) raf = requestAnimationFrame(tick); };
-  function tick() {
-    let lx = tx, ly = ty, moving = false;
-    blobs.forEach((b, i) => { const k = 0.06 - i * 0.012; b.x += (lx - b.x) * k; b.y += (ly - b.y) * k; b.el.style.transform = `translate(${b.x}px,${b.y}px)`; lx = b.x; ly = b.y; if (Math.abs(tx - b.x) + Math.abs(ty - b.y) > 1) moving = true; });
-    raf = moving ? requestAnimationFrame(tick) : 0;
-  }
-  addEventListener("pointermove", e => move(e.clientX, e.clientY), { passive: true });
-  addEventListener("pointerdown", e => move(e.clientX, e.clientY), { passive: true });
-  addEventListener("eyes-plain", () => box.classList.remove("on"));
 })();
 </script>
 </body>
