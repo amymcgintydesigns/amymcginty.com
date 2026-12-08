@@ -35,7 +35,7 @@
   .logo.glow::before { opacity: .4; transition: background-color .4s ease, opacity .3s ease; }
   /* While a song plays, its colors drift across the whole screen (behind the content). Blob colors are set from the song in JS. */
   #flow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; opacity: 0; transition: opacity 1.8s ease; }
-  #flow.on { opacity: .4; }   /* a quiet wash behind the text, never competing with it */
+  #flow.on { opacity: .6; }   /* a quiet wash behind the text, never competing with it */
   #flow i { position: absolute; width: 85vmax; height: 85vmax; border-radius: 50%; background: radial-gradient(circle closest-side, var(--fc, transparent) 0%, transparent 100%); opacity: .6; animation: flowdrift var(--fd, 20s) ease-in-out infinite alternate; transition: background 1.2s ease; will-change: translate; }
   @keyframes flowdrift { from { translate: 0 0; } to { translate: var(--dx, 30vw) var(--dy, 20vh); } }
   @media (prefers-reduced-motion: reduce) { #flow i { animation: none; } }
@@ -184,7 +184,7 @@
   .plain .hero .hint, .plain .alphabet, .plain .swatches, .plain .music { display: none; }   /* no perception content in Your eyes: no prompt, alphabet, palette or music */
   .plain .chips, .plain .music { filter: grayscale(1); }
   .page { position: relative; overflow-x: clip; }   /* soft glows may reach past the screen edge without making the page scroll sideways */
-  .panel .body .music { font-family: var(--serif); max-width: none; margin: 45px 0 1rem; }
+  .panel .body .music { font-family: var(--serif); max-width: none; margin: 22.5px 0 .5rem; }
   .music button { font-family: var(--sans); font-size: .95rem; line-height: 1; color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: 999px; padding: .65rem 1.3rem; cursor: pointer; transition: background-color .3s; }
   .music button:hover, .music button:focus-visible { background: rgba(255,255,255,.14); }
   .music .status { min-height: 1.5em; margin: .7rem 0 0; font-family: var(--sans); font-size: .9rem; color: var(--muted); }
@@ -281,7 +281,7 @@
         <label class="try" for="word">Type a word, see it the way I do</label>
         <input id="word" type="text" maxlength="24" placeholder="What do you see" autocomplete="off" autocapitalize="off" spellcheck="false">
         <ul class="chips" id="chips" aria-live="polite"></ul>
-        <p class="fine">Nearest Pantone® TCX match to each letter or number you type. Matches are approximate.</p>
+        <p class="fine">Nearest Pantone® TCX match to each letter or number you type.<br>Matches are approximate.</p>
         <section class="alphabet" aria-label="My alphabet">
                 <div class="out" id="out" aria-live="polite"></div>
         <div class="abc" id="abc" aria-label="Each letter and number in the color I see it"></div>
@@ -777,8 +777,8 @@ if (location.hash) openPanel(location.hash.slice(1), false);
   const items = [...list.children];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { list.classList.add("all"); hero.classList.add("static"); return; }
   items[0].classList.add("on");
-  setTimeout(() => { items[0].classList.remove("on"); setTimeout(() => items[1].classList.add("on"), 600); }, 7000);   /* 1, then 2 */
-  setTimeout(() => { def.classList.add("out"); setTimeout(() => hero.classList.add("finale"), 800); }, 14000);   /* then all the definition clears and the line replaces it */
+  setTimeout(() => { items[0].classList.remove("on"); setTimeout(() => items[1].classList.add("on"), 600); }, 4500);   /* 1, then 2 */
+  setTimeout(() => { def.classList.add("out"); setTimeout(() => hero.classList.add("finale"), 800); }, 9000);   /* then all the definition clears and the line replaces it */
 })();
 
 
