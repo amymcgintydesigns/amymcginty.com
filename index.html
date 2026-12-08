@@ -772,13 +772,39 @@ if (location.hash) openPanel(location.hash.slice(1), false);
 })();
 
 /* The two definitions take turns: 1, then 2, then back to 1 */
+/* Sound: a short two-hit "dun-dun" sting, synthesized here (no audio file). It plays only when "This is how I experience the world." lands, never in Your eyes.
+   Browsers only allow sound after a tap or key press, so on a first visit the closing line may arrive silently. */
+let _ctx = null;
+function sting() {
+  if (document.documentElement.classList.contains("plain")) return;   /* only for "This is how I experience the world.", never in Your eyes */
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    _ctx = _ctx || new AC();
+    _ctx.resume().then(() => {
+      if (_ctx.state !== "running") return;
+      const hit = (t0, f, vol) => {
+        const out = _ctx.createGain(); out.gain.setValueAtTime(0.0001, t0); out.gain.exponentialRampToValueAtTime(vol, t0 + 0.006); out.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5); out.connect(_ctx.destination);
+        [[1, 1], [2.01, .55], [2.76, .35], [4.07, .22], [5.43, .12]].forEach(([r, g]) => {   /* a struck, slightly metallic tone */
+          const o = _ctx.createOscillator(), og = _ctx.createGain(); o.type = "triangle"; o.frequency.value = f * r;
+          og.gain.setValueAtTime(g, t0); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5 / Math.sqrt(r)); o.connect(og); og.connect(out); o.start(t0); o.stop(t0 + 1.6);
+        });
+        const nb = _ctx.createBuffer(1, _ctx.sampleRate * 0.05, _ctx.sampleRate), d = nb.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+        const n = _ctx.createBufferSource(), lp = _ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1800; n.buffer = nb; n.connect(lp); lp.connect(out); n.start(t0);   /* the strike */
+      };
+      const t = _ctx.currentTime + 0.02;
+      hit(t, 98, 0.32); hit(t + 0.62, 73.4, 0.34);
+    }).catch(() => {});
+  } catch (e) {}
+}
+
 (function defRotate() {
   const list = document.querySelector(".def-list"), def = document.querySelector(".def"), hero = document.querySelector(".hero"); if (!list) return;
   const items = [...list.children];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { list.classList.add("all"); hero.classList.add("static"); return; }
   items[0].classList.add("on");
   setTimeout(() => { items[0].classList.remove("on"); setTimeout(() => items[1].classList.add("on"), 600); }, 4500);   /* 1, then 2 */
-  setTimeout(() => { def.classList.add("out"); setTimeout(() => hero.classList.add("finale"), 800); }, 9000);   /* then all the definition clears and the line replaces it */
+  setTimeout(() => { def.classList.add("out"); setTimeout(() => { hero.classList.add("finale"); sting(); }, 800); }, 9000);   /* then all the definition clears and the line replaces it */
 })();
 
 
